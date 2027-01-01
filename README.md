@@ -82,3 +82,6 @@ Do not invent accreditations, awards, years of experience, staff credentials, eq
 
 ## Portfolio note
 This repository demonstrates prompt engineering, content strategy and basic website implementation. It should be described as an independent sample project unless the business formally authorizes its use.
+
+
+<!-- GitHub workflow practice -->
