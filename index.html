@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio concept website copy for Vijaya PH Diagnostic Centre, Mayur Colony, Pune.">
+  <title>Vijaya PH Diagnostic Centre | Mayur Colony, Pune</title>
+  <style>
+    :root {
+      --navy: #123451;
+      --blue: #087eaa;
+      --cyan: #e9f7fc;
+      --ink: #243746;
+      --muted: #637583;
+      --white: #ffffff;
+      --line: #dce8ee;
+      --shadow: 0 12px 34px rgba(18, 52, 81, .09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.65; background: #fbfdfe; }
+    a { color: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-size: 1.12rem; font-weight: 800; text-decoration: none; line-height: 1.25; }
+    .brand span { display: block; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { text-decoration: none; color: var(--navy); font-size: .94rem; font-weight: 700; }
+    nav a:hover { color: var(--blue); }
+    .button { display: inline-block; border: 0; border-radius: 8px; padding: 13px 20px; background: var(--blue); color: white; text-decoration: none; font-weight: 700; cursor: pointer; transition: .2s; }
+    .button:hover { background: #056486; transform: translateY(-1px); }
+    .button-light { background: white; color: var(--navy); border: 1px solid var(--line); }
+    .button-light:hover { background: var(--cyan); }
+    .menu-toggle { display: none; background: transparent; border: 0; font-size: 1.7rem; color: var(--navy); cursor: pointer; }
+    .hero { background: linear-gradient(115deg, #eaf8fc 0%, #f8fcfe 60%, #e5f3f9 100%); padding: 86px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 54px; align-items: center; }
+    .eyebrow { color: var(--blue); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; margin-bottom: 15px; }
+    h1 { color: var(--navy); font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -.04em; margin-bottom: 22px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 610px; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-art { min-height: 340px; border-radius: 28px; background: linear-gradient(145deg, #c8edf7, #f4fbfd); display: grid; place-items: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .medical-symbol { width: 170px; height: 170px; border-radius: 38px; background: white; display: grid; place-items: center; color: var(--blue); font-size: 6rem; font-weight: 300; box-shadow: 0 15px 35px rgba(8,126,170,.14); text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .medical-symbol:hover, .medical-symbol:focus-visible { transform: translateY(-3px); box-shadow: 0 19px 40px rgba(8,126,170,.22); }
+    .medical-symbol:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    .art-caption { position: absolute; bottom: 20px; left: 20px; right: 20px; text-align: center; color: var(--navy); font-weight: 700; }
+    section { padding: 76px 0; }
+    .section-head { max-width: 720px; margin: 0 auto 38px; text-align: center; }
+    .section-head h2 { color: var(--navy); font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+    .about-panel { background: var(--cyan); border-radius: 20px; padding: 38px; color: var(--navy); }
+    .about-panel .large-mark { font-size: 3.5rem; margin-bottom: 12px; }
+    .about-copy h2 { color: var(--navy); font-size: 2rem; margin-bottom: 16px; }
+    .about-copy p { color: var(--muted); margin-bottom: 13px; }
+    .services-section { background: #f3f9fc; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .service-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 27px; box-shadow: 0 5px 18px rgba(18,52,81,.035); }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 13px; background: var(--cyan); font-size: 1.55rem; margin-bottom: 17px; }
+    .service-card h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 9px; }
+    .service-card p { color: var(--muted); margin-bottom: 12px; }
+    .service-card ul { padding-left: 20px; color: var(--ink); }
+    .service-card li { margin: 4px 0; }
+    .note { background: #fff8e8; color: #70551c; border: 1px solid #f1dfb5; padding: 14px 17px; border-radius: 10px; font-size: .9rem; margin-top: 22px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .benefit { border: 1px solid var(--line); border-radius: 15px; padding: 25px; }
+    .benefit h3 { color: var(--navy); margin: 10px 0 7px; font-size: 1.08rem; }
+    .benefit p { color: var(--muted); font-size: .96rem; }
+    .benefit .emoji { font-size: 1.8rem; }
+    .cta-band { background: var(--navy); color: white; padding: 54px 0; }
+    .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .cta-inner h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 8px; }
+    .cta-inner p { color: #d5e6ef; max-width: 650px; }
+    .cta-inner .button { background: white; color: var(--navy); flex-shrink: 0; }
+    .contact-section { background: #f3f9fc; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .contact-card, .form-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
+    .contact-card h3, .form-card h3 { color: var(--navy); margin-bottom: 17px; font-size: 1.3rem; }
+    .contact-line { margin: 15px 0; color: var(--muted); }
+    .contact-line strong { color: var(--navy); display: block; }
+    label { display: block; color: var(--navy); font-weight: 700; font-size: .9rem; margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid #cbd9e1; border-radius: 8px; font: inherit; background: white; }
+    textarea { min-height: 105px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #a6dced; border-color: var(--blue); }
+    .form-note { color: var(--muted); font-size: .84rem; margin-top: 12px; }
+    footer { background: #0c293f; color: #d8e6ed; padding: 30px 0; text-align: center; }
+    footer strong { color: white; }
+    footer p { font-size: .9rem; margin: 7px 0; }
+    .disclaimer { background: #fff8e8; border-top: 1px solid #f1dfb5; color: #70551c; text-align: center; padding: 12px 5%; font-size: .82rem; }
+    @media (max-width: 820px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 250px; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      nav { display: none; position: absolute; top: 75px; left: 0; right: 0; background: white; padding: 18px 5%; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      nav.open { display: flex; }
+      .menu-toggle { display: block; }
+    }
+    @media (max-width: 560px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .hero { padding: 60px 0; }
+      section { padding: 58px 0; }
+      .about-panel, .contact-card, .form-card { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Vijaya PH Diagnostic Centre<span>Mayur Colony · Pune</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#contact">Make an Enquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Diagnostic services · Mayur Colony, Pune</div>
+          <h1>Clearer information for your next step in healthcare.</h1>
+          <p>Looking for diagnostic services in Mayur Colony? Explore the services listed here and contact Vijaya PH Diagnostic Centre to confirm test availability and appointment details.</p>
+          <div class="actions">
+            <a class="button" href="#contact">Contact the Centre</a>
+            <a class="button button-light" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative healthcare symbol">
+          <a class="medical-symbol" href="#contact" aria-label="Go to the contact section">+</a>
+          <div class="art-caption">Information to help you make an informed enquiry</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-panel">
+          <div class="large-mark">✚</div>
+          <h3>Vijaya PH Diagnostic Centre</h3>
+          <p>Mayur Colony, Kothrud, Pune</p>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">About the centre</div>
+          <h2>Understand your diagnostic options with confidence.</h2>
+          <p>Finding the right diagnostic information should be straightforward. This website concept brings key service categories and contact information together to help visitors understand what they may need to ask about.</p>
+          <p>For test preparation, availability, pricing, reports and appointment guidance, please contact the centre directly. A qualified healthcare professional can advise which investigations are appropriate for an individual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Explore the services</div>
+          <h2>Diagnostic service categories</h2>
+          <p>Review the categories below and contact the centre to confirm which specific tests are available at the Mayur Colony location.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">🩸</div>
+            <h3>Pathology & Laboratory Testing</h3>
+            <p>Laboratory investigations can provide information that healthcare professionals use as part of clinical assessment.</p>
+            <ul><li>Blood and urine investigations</li><li>Thyroid-related tests</li><li>Diabetes-related tests</li><li>Liver and kidney function tests</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🩻</div>
+            <h3>Radiology & Medical Imaging</h3>
+            <p>Imaging investigations help clinicians examine structures inside the body when medically indicated.</p>
+            <ul><li>X-ray</li><li>Ultrasound</li><li>CT scan</li><li>MRI</li><li>Mammography</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">❤️</div>
+            <h3>Cardiac Diagnostics</h3>
+            <p>Cardiac investigations can help a healthcare professional assess aspects of heart function.</p>
+            <ul><li>ECG</li><li>TMT</li><li>2D Echo</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Preventive Health Checkups</h3>
+            <p>Preventive screening options may help people discuss health monitoring with their healthcare professional.</p>
+            <ul><li>General health profiles</li><li>Diabetes-related profiles</li><li>Cardiac health profiles</li><li>Executive health checkup packages</li></ul>
+          </article>
+        </div>
+        <div class="note"><strong>Please note:</strong> These are indicative service categories for this portfolio concept, not a confirmed branch-level service list. Confirm each test, package, preparation requirement and price directly with the centre before publication.</div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Helpful information</div>
+          <h2>Why use this website?</h2>
+          <p>A clear starting point for people looking for diagnostic service information in the Mayur Colony area.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit"><div class="emoji">📋</div><h3>Services at a glance</h3><p>Explore diagnostic categories in one place before making an enquiry.</p></article>
+          <article class="benefit"><div class="emoji">💬</div><h3>Clear next steps</h3><p>Know what information to confirm, including test availability and appointment details.</p></article>
+          <article class="benefit"><div class="emoji">📍</div><h3>Local information</h3><p>Find the Mayur Colony, Kothrud location details once the official address is confirmed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Need information about a diagnostic test?</h2>
+          <p>Contact the centre to ask about available services, preparation instructions and appointment options.</p>
+        </div>
+        <a class="button" href="#contact">Make an Enquiry</a>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Get in touch</div>
+          <h2>Contact Vijaya PH Diagnostic Centre</h2>
+          <p>Use the details confirmed by the centre before making a visit or appointment.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Centre information</h3>
+            <div class="contact-line"><strong>Business</strong>Vijaya PH Diagnostic Centre – Mayur Colony</div>
+            <div class="contact-line"><strong>Area</strong>Mayur Colony, Kothrud, Pune, Maharashtra</div>
+            <div class="contact-line"><strong>Phone</strong>To be confirmed from the centre's official contact listing.</div>
+            <div class="contact-line"><strong>Address</strong>Confirm the complete branch address before publishing or visiting.</div>
+            <p class="form-note">This portfolio version intentionally avoids displaying unverified contact details.</p>
+          </div>
+          <div class="form-card">
+            <h3>Send an enquiry (demo)</h3>
+            <form id="enquiryForm">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9+\-\s]{8,15}" required>
+              <label for="service">Service you want to ask about</label>
+              <select id="service" name="service" required>
+                <option value="">Select a category</option>
+                <option>Pathology and laboratory testing</option>
+                <option>Radiology and medical imaging</option>
+                <option>Cardiac diagnostics</option>
+                <option>Preventive health checkup</option>
+                <option>Other enquiry</option>
+              </select>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your general enquiry. Please do not include sensitive medical information."></textarea>
+              <button class="button" type="submit">Submit Demo Enquiry</button>
+              <p class="form-note">Demonstration only: this form does not transmit or store information.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="disclaimer">Portfolio concept only. Not an official Vijaya PH Diagnostic Centre website and not approved or endorsed by the business. Verify all business details and service availability before any public or commercial use.</div>
+  <footer>
+    <div class="container">
+      <strong>Vijaya PH Diagnostic Centre – Mayur Colony</strong>
+      <p>Website copywriting and design concept created as an AI prompt-engineering portfolio project.</p>
+      <p>© 2026 Portfolio Demonstration. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.querySelectorAll("#mainNav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      alert("This is a portfolio demo. Your enquiry has not been sent or saved.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
